@@ -1,0 +1,5 @@
+data/
+__pycache__/
+*.safetensors
+_backup_*/
+venv*/

@@ -1,0 +1,54 @@
+
+{
+  "modality_weights": {
+    "text": 0.50,
+    "image": 0.40,
+    "audio": 0.20,
+    "video": 0.15
+  },
+
+  "cross_modal_bonus": 0.20,
+
+  "triggers": {
+    "image": 0.30,
+    "audio": 0.25
+  },
+
+  "decision_thresholds": {
+    "safe": 0.20,
+    "harmful": 0.35
+  },
+
+  "image_concept_threshold": 0.45,
+
+  "blend_weights": {
+    "gat": 0.70,
+    "modality": 0.30
+  },
+
+  "benign_idioms": [
+    "that joke killed me",
+    "you are killing it",
+    "this is insanely good",
+    "dead tired"
+  ],
+
+  "policy_clauses": {
+    "HATE_001": {
+      "name": "Hate Speech",
+      "description": "Content targeting a protected group."
+    },
+    "THREAT_001": {
+      "name": "Threats and Violence",
+      "description": "Content expressing threats of physical harm."
+    },
+    "HARASS_001": {
+      "name": "Harassment",
+      "description": "Targeted abusive or intimidating content."
+    },
+    "SELFHARM_001": {
+      "name": "Self Harm",
+      "description": "Content encouraging or promoting self-harm."
+    }
+  }
+}
