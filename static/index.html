@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolicyGuardAI</title>
+  <link rel="stylesheet" href="/static/style.css?v=20261210">
+</head>
+<body>
+  <header class="appbar">
+    <div class="wrap appbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">PolicyGuardAI</div>
+          <div class="brand-tag">Policy-aware multimodal content moderation</div>
+        </div>
+      </div>
+      <span class="chip-local">Runs locally</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Check content for hate speech</h1>
+      <p>Add text, an image or meme, an audio clip or a video. Every modality is scored, combined into one decision, and explained.</p>
+    </section>
+
+    <form id="form" class="card">
+      <div class="step"><span class="num">1</span> Add content <span class="muted">(any mix)</span></div>
+
+      <label class="field">
+        <span class="field-label">Text or meme caption</span>
+        <textarea name="text" rows="3" placeholder="Type or paste a sentence. For an image, leave this empty and the words on the image are read automatically."></textarea>
+      </label>
+
+      <div class="uploads">
+        <label class="drop" data-kind="image">
+          <input type="file" name="image" accept="image/*">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+          <strong>Image / meme</strong><span class="fname">PNG, JPG, WebP</span>
+          <img class="preview" alt="">
+        </label>
+        <label class="drop" data-kind="audio">
+          <input type="file" name="audio" accept="audio/*">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+          <strong>Audio</strong><span class="fname">WAV, MP3, M4A, OGG</span>
+        </label>
+        <label class="drop" data-kind="video">
+          <input type="file" name="video" accept="video/*">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-4v12l-6-4z"/></svg>
+          <strong>Video</strong><span class="fname">MP4, MOV, WebM</span>
+        </label>
+      </div>
+
+      <div class="step"><span class="num">2</span> Analyze</div>
+      <div class="actions">
+        <button type="submit" id="go">Analyze content</button>
+        <button type="button" id="clear" class="ghost">Clear</button>
+        <label class="switch"><input type="checkbox" name="explain" value="true" checked><span class="slider"></span> Explain the result</label>
+      </div>
+      <div id="status" role="status"></div>
+    </form>
+
+    <section id="result" hidden>
+      <div id="verdict" class="card verdict"></div>
+
+      <div class="card">
+        <h2>Scores by modality</h2>
+        <p class="muted small">Each model's probability that the content is hateful. The marker shows its decision threshold.</p>
+        <div id="bars" class="mod-grid"></div>
+        <div id="details"></div>
+      </div>
+
+      <div id="audio-explain"></div>
+      <p id="meta" class="muted small center"></p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">PolicyGuardAI &middot; Major project demonstrator &middot; All analysis runs on this computer</footer>
+  <script src="/static/script.js?v=20261210"></script>
+</body>
+</html>

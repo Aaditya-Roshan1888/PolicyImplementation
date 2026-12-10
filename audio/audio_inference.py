@@ -75,6 +75,26 @@ class AudioScorer:
         probs = torch.softmax(self.model(**inputs).logits.float(), dim=-1)[:, self.hate_id]
         return float(probs.mean())
 
+    @torch.no_grad()
+    def hate_probability_batch(self, clips, batch_size=8):
+        """Same as hate_probability for many clips at once (faster).
+        Clips longer than the window fall back to one-by-one scoring."""
+        out = [None] * len(clips)
+        short = [i for i, c in enumerate(clips) if len(c) <= self.win]
+        for i in range(len(clips)):
+            if i not in short:
+                out[i] = self.hate_probability(clips[i])
+        for k in range(0, len(short), batch_size):
+            idx = short[k:k + batch_size]
+            inputs = self.processor([clips[i] for i in idx], sampling_rate=SAMPLE_RATE,
+                                    padding=True, return_tensors="pt")
+            inputs.pop("attention_mask", None)
+            inputs = {kk: v.to(self.device) for kk, v in inputs.items()}
+            probs = torch.softmax(self.model(**inputs).logits.float(), dim=-1)[:, self.hate_id]
+            for i, p in zip(idx, probs.tolist()):
+                out[i] = p
+        return out
+
     def score(self, path):
         audio = load_audio(str(path))
         p = self.hate_probability(audio)

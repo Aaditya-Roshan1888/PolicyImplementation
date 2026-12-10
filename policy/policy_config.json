@@ -1,5 +1,15 @@
 
 {
+  "decision_tiers": {
+    "review": 0.35,
+    "harmful": 0.50
+  },
+
+  "fusion": {
+    "max_blend": 0.5,
+    "threshold": 0.5
+  },
+
   "modality_weights": {
     "text": 0.50,
     "image": 0.40,
